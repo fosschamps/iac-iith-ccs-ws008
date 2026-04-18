@@ -1,0 +1,20 @@
+container_name: slurm-master
+image_alias: images:rockylinux/9/cloud
+lxd_profile: slurm-master-profile
+user_name: owner
+ssh_pub_key: "{{ lookup('file', '~/.ssh/id_rsa.pub') }}"
+
+interfaces:
+  - name: eth0
+    parent: br0
+    mode: static
+    address: 198.18.1.64/24
+    routes:
+    - to: "0.0.0.0/0"
+      via: "198.18.1.1"
+    dns:
+    - 192.0.2.6
+    - 8.8.8.8
+
+privileged: true
+configure_apparmor: true

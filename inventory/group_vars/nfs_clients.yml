@@ -1,0 +1,9 @@
+nfs_shares:
+  - name: export/apps
+    mountpoint: /export/apps
+    share: "198.18.1.63:/export/apps"
+
+  - name: export/modules
+    mountpoint: /export/modules
+    share: "198.18.1.63:/export/modules"
+

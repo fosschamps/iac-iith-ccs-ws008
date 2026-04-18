@@ -1,0 +1,22 @@
+hosts_entries:
+  - { ip: 198.18.1.62, names: "slurm-ldapsrv.example.org slurm-ldapsrv"    }
+  - { ip: 198.18.1.63, names: "slurm-nfssrv.example.org slurm-nfssrv"    }
+  - { ip: 198.18.1.64, names: "slurm-master.example.org slurm-master"    }
+  - { ip: 198.18.1.65,  names: "slurm-login.example.org slurm-login" }
+  - { ip: 198.18.1.66,  names: "slurm-comp1.example.org slurm-comp1" }
+  - { ip: 198.18.1.67,  names: "slurm-comp2.example.org slurm-comp2" }
+  - { ip: 198.18.1.68,  names: "slurm-comp3.example.org slurm-comp3" }
+
+slurm_ver: slurm23.11
+slurm_cluster_name: ccs-ws008-slurm
+slurm_master_a: slurm-master
+slurm_master_a_ip: 198.18.1.64
+#slurm_master_b: 
+#slurm_master_b_ip: 
+slurm_dbserv: slurm-master
+
+slurm_compute_nodes:
+  - { name: "slurm-comp1", ip: 198.18.1.66,   cpus: 2, boards: 1, sockets: 2, cores_per_socket: 1, threads_per_core: 1, real_memory_mb: 3000 }
+  - { name: "slurm-comp2", ip: 198.18.1.67,   cpus: 2, boards: 1, sockets: 2, cores_per_socket: 1, threads_per_core: 1, real_memory_mb: 3000 }
+  - { name: "slurm-comp3", ip: 198.18.1.68,   cpus: 2, boards: 1, sockets: 2, cores_per_socket: 1, threads_per_core: 1, real_memory_mb: 3000 }
+

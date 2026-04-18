@@ -1,0 +1,21 @@
+vm_name: slurm-comp3
+vm_image: /var/lib/libvirt/images/Rocky-9-GenericCloud-Base.latest.x86_64.qcow2
+vm_disk1_size: 20 # in GB
+vm_disk1: /var/lib/libvirt/images/{{ vm_name }}.qcow2
+vm_network1_type: bridge #Bridge
+vm_network1: br0
+vm_definition: vm-definition-1nic.xml.j2
+user_name: owner
+ssh_pub_key: "{{ lookup('file', '~/.ssh/id_rsa.pub') }}"
+
+interfaces:
+  - name: eth0
+    mode: static
+    address: 198.18.1.68/24
+    routes:
+    - to: "0.0.0.0/0"
+      via: "198.18.1.1"
+    dns:
+    - 192.0.2.6
+
+

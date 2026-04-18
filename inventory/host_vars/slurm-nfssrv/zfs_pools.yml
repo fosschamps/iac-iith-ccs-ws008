@@ -1,0 +1,9 @@
+zfs_pools:
+  - name: data
+    devices:
+      - /dev/vdb
+    properties:
+      compression: none
+      dedup: off
+
+

@@ -1,0 +1,15 @@
+ethernets:
+  - name: eth1
+    macaddress: 3c:ec:ef:a2:e5:79
+    dhcp4: no
+  - name: eno1
+    macaddress: 3c:ec:ef:a2:e6:a5
+    dhcp4: no
+
+base_netplan_file: /etc/netplan/89-ansible-ethernets.yaml
+bridges:
+  - name: br0
+    macaddress: 3c:ec:ef:a2:e5:79
+    dhcp4: yes
+    interfaces: [ eth1, eno1 ]
+

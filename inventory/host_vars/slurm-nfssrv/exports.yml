@@ -1,0 +1,22 @@
+exports:
+  - directory: /export/apps
+    export: "198.18.1.0/24(rw,sync,no_root_squash,no_subtree_check)"
+
+  - directory: /export/modules
+    export: "198.18.1.0/24(rw,sync,no_root_squash,no_subtree_check)"
+
+  - directory: /export/home/ram
+    export: "198.18.1.0/24(rw,sync,root_squash,no_subtree_check)"
+
+  - directory: /export/home/rahim
+    export: "198.18.1.0/24(rw,sync,root_squash,no_subtree_check)"
+
+  - directory: /export/home/robert
+    export: "198.18.1.0/24(rw,sync,root_squash,no_subtree_check)"
+
+  - directory: /export/home/imaruthi
+    export: "198.18.1.0/24(rw,sync,root_squash,no_subtree_check)"
+
+  - directory: /export/home/lokeshmp
+    export: "198.18.1.0/24(rw,sync,root_squash,no_subtree_check)"
+

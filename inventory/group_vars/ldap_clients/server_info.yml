@@ -1,0 +1,13 @@
+ldap_server_fqdn: "slurm-ldapsrv.example.org"
+ldap_server_sn: "slurm-ldapsrv"
+ldap_server_ip: 198.18.1.62
+hosts_entries:
+  - { ip: "{{ ldap_server_ip }}", names: "{{ ldap_server_fqdn }} {{ ldap_server_sn }}" }
+ldap_domain: "example.org"
+ldap_search_base: "dc=example,dc=org"
+ldap_admin_dn: "cn=admin,dc=example,dc=org"
+ldap_base_dn: "dc=example,dc=org"
+sssd_conf_path: "/etc/sssd/sssd.conf"
+ldap_ca_src: "/etc/pki/tls/private/mycacert.crt"      # Source path on LDAP server
+ldap_ca_dest: "/etc/pki/ca-trust/source/anchors/mycacert.crt"
+
