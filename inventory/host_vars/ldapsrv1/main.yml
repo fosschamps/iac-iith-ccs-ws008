@@ -1,0 +1,38 @@
+container_name: ldapsrv1
+image_alias: images:rockylinux/9/cloud
+lxd_profile: ldap-server-profile
+user_name: owner
+ssh_pub_key: "{{ lookup('file', '~/.ssh/id_rsa.pub') }}"
+
+interfaces:
+  - name: eth0
+    parent: br-noc
+    mode: static
+    address: 192.168.0.8/24
+    routes:
+    - to: "0.0.0.0/0"
+      via: "192.168.0.1"
+    dns:
+    - 192.168.0.6
+  - name: eth1
+    parent: br-slurm-k8s
+    mode: static
+    address: 192.168.9.8/24
+
+ldap_domain: "ccs-ws008.ccs.iith.ac.in"
+ldap_organization: "Emulated Corporation"
+ldap_server: "ldapsrv1"
+ldap_server_shn: "ldapsrv1"
+ldap_hostname: "ldapsrv1.ccs-ws008.ccs.iith.ac.in"
+ldap_server_fqdn: "ldapsrv1.ccs-ws008.ccs.iith.ac.in"
+ldap_server_ip: 192.168.0.8
+hosts_entries:
+  - { ip: "{{ ldap_server_ip }}", fqhn: "{{ ldap_server_fqdn }}", shn: "{{ ldap_server }}" }
+
+ldap_admin_dn: "cn=admin,dc=ccs-ws008,dc=ccs,dc=iith,dc=ac,dc=in"
+ldap_base_dn: "dc=ccs-ws008,dc=ccs,dc=iith,dc=ac,dc=in"
+ldap_search_base: "dc=ccs-ws008,dc=ccs,dc=iith,dc=ac,dc=in"
+sssd_conf_path: "/etc/sssd/sssd.conf"
+ldap_ca_src: "/etc/pki/tls/private/mycacert.crt"      # Source path on LDAP server
+ldap_ca_dest: "/etc/pki/ca-trust/source/anchors/mycacert.crt"
+

@@ -1,0 +1,33 @@
+dns_zones:
+  - name: ccs-ws008.ccs.iith.ac.in
+    type: master
+    file: cccs-ws008.ccs.iith.ac.in.zone
+    records:
+      - name: dnssrv
+        type: A
+        value: 192.168.0.6
+
+      - name: ldapsrv1
+        type: A
+        value: 192.168.0.8
+
+      - name: radiussrv
+        type: A
+        value: 192.168.0.9
+
+  - name: 0.168.192.in-addr.arpa
+    type: master
+    file: 0.168.192.rev
+    records:
+      - name: 6
+        type: PTR
+        value: dnssrv.ccs-ws008.ccs.iith.ac.in.
+
+      - name: 8
+        type: PTR
+        value: ldapsrv1.ccs-ws008.ccs.iith.ac.in.
+
+      - name: 9
+        type: PTR
+        value: radiussrv.ccs-ws008.ccs.iith.ac.in.
+

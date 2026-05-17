@@ -1,0 +1,17 @@
+exports:
+  - directory: /export/apps
+    export: "192.168.9.0/24(rw,sync,no_root_squash,no_subtree_check)"
+
+  - directory: /export/modules
+    export: "192.168.9.0/24(rw,sync,no_root_squash,no_subtree_check)"
+
+  - directory: /export/home/amar
+    export: "192.168.9.0/24(rw,sync,root_squash,no_subtree_check)"
+
+  - directory: /export/home/akbar
+    export: "192.168.9.0/24(rw,sync,root_squash,no_subtree_check)"
+
+  - directory: /export/home/antony
+    export: "192.168.9.0/24(rw,sync,root_squash,no_subtree_check)"
+
+

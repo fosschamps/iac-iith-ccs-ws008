@@ -1,6 +1,0 @@
-ldap_groups:
-  - { cn: "uber-admin", gid: "10001" }
-  - { cn: "staff", gid: "10002" }
-  - { cn: "student", gid: "10003" }
-  - { cn: "faculty", gid: "10004" }
-

@@ -1,9 +1,9 @@
 nfs_shares:
   - name: export/apps
     mountpoint: /export/apps
-    share: "198.18.1.63:/export/apps"
+    share: "192.168.9.51:/export/apps"
 
   - name: export/modules
     mountpoint: /export/modules
-    share: "198.18.1.63:/export/modules"
+    share: "192.168.9.51:/export/modules"
 

@@ -1,0 +1,4 @@
+dns_ns_fqdn: "dnssrv.ccs-ws008.ccs.iith.ac.in"
+dns_domain: "ccs-ws008.ccs.iith.ac.in"
+dns_forwarders:
+  - "192.0.2.6"

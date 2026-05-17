@@ -1,0 +1,44 @@
+zfs_datasets:
+  - name: data/apps
+    mountpoint: /export/apps
+    quota: none
+    export: "192.168.9.0/24(rw,sync,no_root_squash,no_subtree_check)"
+
+  - name: data/modules
+    mountpoint: /export/modules
+    quota: none
+    export: "192.168.9.0/24(rw,sync,no_root_squash,no_subtree_check)"
+
+  - name: data/home
+    mountpoint: /export/home
+    quota: none
+    export: "192.168.9.0/24(rw,sync,root_squash,no_subtree_check)"
+
+
+  - name: data/home/amar
+    mountpoint: /export/home/amar
+    quota: 10G
+    uid: amar
+    gid: uber-admin
+    createbashrc: yes
+    createsshkey: yes
+    export: "192.168.9.0/24(rw,sync,root_squash,no_subtree_check)"
+
+  - name: data/home/akbar
+    mountpoint: /export/home/akbar
+    quota: 8G
+    uid: akbar
+    gid: staff
+    createbashrc: yes
+    createsshkey: yes
+    export: "192.168.9.0/24(rw,sync,root_squash,no_subtree_check)"
+
+  - name: data/home/antony
+    mountpoint: /export/home/antony
+    quota: 5G
+    uid: antony
+    gid: student
+    createbashrc: yes
+    createsshkey: yes
+    export: "192.168.9.0/24(rw,sync,root_squash,no_subtree_check)"
+

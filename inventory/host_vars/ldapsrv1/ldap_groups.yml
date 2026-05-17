@@ -1,0 +1,3 @@
+ldap_groups:
+  - { cn: "intern", gid: "20001" }
+

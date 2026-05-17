@@ -1,0 +1,8 @@
+mariadb_server_name: "slurm-dbsrv1"
+mariadb_server_ip: "192.168.9.61"
+mariadb_bind_address: "192.168.9.61"
+granted_networks:
+  - 192.168.9.%
+slurm_db_name: "slurm_acct_db"
+slurm_db_user: "slurm"
+

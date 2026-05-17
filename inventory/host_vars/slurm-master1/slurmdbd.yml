@@ -1,0 +1,7 @@
+#slurm_db_name: "slurm_acct_db"
+#slurm_db_user: "slurm"
+slurm_controller_ip: "192.168.9.63"
+#slurm_backup_controller_ip: ""
+slurm_storage_user: slurm
+slurm_storage_pass: "{{ mariadb_slurm_password }}"
+

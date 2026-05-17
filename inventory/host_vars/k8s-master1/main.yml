@@ -1,0 +1,27 @@
+vm_name: k8s-master1
+vm_image: /var/lib/libvirt/images/Rocky-9-GenericCloud-Base.latest.x86_64.qcow2
+vm_disk_size: 40 # in GB
+vm_disk: /var/lib/libvirt/images/{{ vm_name }}.qcow2
+vm_interfaces:
+  - type: bridge #Bridge
+    source: br-lan
+  - type: bridge #Bridge
+    source: br-slurm-k8s
+vm_definition: vm-definition.xml.j2
+user_name: owner
+ssh_pub_key: "{{ lookup('file', '~/.ssh/id_rsa.pub') }}"
+
+interfaces:
+  - name: eth0
+    mode: static
+    address: 192.168.1.81/24
+    routes:
+    - to: "0.0.0.0/0"
+      via: "192.168.1.1"
+    dns:
+      - 192.168.0.6
+  - name: eth1
+    mode: static
+    address: 192.168.9.81/24
+
+

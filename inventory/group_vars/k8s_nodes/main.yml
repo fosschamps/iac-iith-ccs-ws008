@@ -1,0 +1,18 @@
+hosts_entries:
+  - { ip: "192.168.9.67", fqhn: "slurm-comp1.ccs-ws008.ccs.iith.ac.in", shn: "slurm-comp1" }
+  - { ip: "192.168.9.68", fqhn: "slurm-comp2.ccs-ws008.ccs.iith.ac.in", shn: "slurm-comp2" }
+  - { ip: "192.168.9.69", fqhn: "slurm-comp3.ccs-ws008.ccs.iith.ac.in", shn: "slurm-comp3" }
+
+k8s_networks:
+
+  management:
+    cidr: 192.168.1.0/24
+
+  cluster:
+    cidr: 192.168.9.0/24
+
+  pod:
+    cidr: 10.244.0.0/16
+
+  service:
+    cidr: 10.96.0.0/12

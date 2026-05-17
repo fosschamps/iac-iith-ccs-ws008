@@ -1,4 +1,4 @@
-container_name: slurm-master
+container_name: slurm-master1
 image_alias: images:rockylinux/9/cloud
 lxd_profile: slurm-master-profile
 user_name: owner
@@ -6,15 +6,18 @@ ssh_pub_key: "{{ lookup('file', '~/.ssh/id_rsa.pub') }}"
 
 interfaces:
   - name: eth0
-    parent: br0
+    parent: br-lan
     mode: static
-    address: 198.18.1.64/24
+    address: 192.168.1.63/24
     routes:
     - to: "0.0.0.0/0"
-      via: "198.18.1.1"
+      via: "192.168.1.1"
     dns:
-    - 192.0.2.6
-    - 8.8.8.8
+    - 192.168.0.6
+  - name: eth1
+    parent: br-slurm-k8s
+    mode: static
+    address: 192.168.9.63/24
 
 privileged: true
 configure_apparmor: true

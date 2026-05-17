@@ -1,13 +1,16 @@
-ldap_server_fqdn: "slurm-ldapsrv.example.org"
-ldap_server_sn: "slurm-ldapsrv"
-ldap_server_ip: 198.18.1.62
-hosts_entries:
-  - { ip: "{{ ldap_server_ip }}", names: "{{ ldap_server_fqdn }} {{ ldap_server_sn }}" }
-ldap_domain: "example.org"
-ldap_search_base: "dc=example,dc=org"
-ldap_admin_dn: "cn=admin,dc=example,dc=org"
-ldap_base_dn: "dc=example,dc=org"
+ldap_domains:
+  - name: ccs-ws008
+    fqdn: ldapsrv1.ccs-ws008.ccs.iith.ac.in
+    shn: ldapsrv1
+    ip: 192.168.9.8
+    proto: ldaps
+    search_base: "dc=ccs-ws008,dc=ccs,dc=iith,dc=ac,dc=in"
+    admin_dn: "cn=admin,dc=ccs-ws008,dc=ccs,dc=iith,dc=ac,dc=in"
+    ca_cert: "ldapsrv1-ca.crt"
+
 sssd_conf_path: "/etc/sssd/sssd.conf"
-ldap_ca_src: "/etc/pki/tls/private/mycacert.crt"      # Source path on LDAP server
-ldap_ca_dest: "/etc/pki/ca-trust/source/anchors/mycacert.crt"
+
+sssd_conf_path: "/etc/sssd/sssd.conf"
+ldap_ca_src_dir: "group_vars/ldap/certs/"
+ldap_ca_dest_dir: "/etc/pki/ca-trust/source/anchors/"
 

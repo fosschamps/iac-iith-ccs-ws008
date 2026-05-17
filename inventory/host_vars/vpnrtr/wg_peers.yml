@@ -1,0 +1,7 @@
+# peers managed by IaC
+wg_peers:
+  - hostname: maruthi-laptop
+    wg_public_key: "2f+H+XZiIMEEGeyz7V9eecYpshoFlIU0OZAcz8eUXhA="
+    allowed_ips:
+    - { net: "192.168.9.99", mask: 32 }
+
